@@ -1,124 +1,31 @@
-# Filenubo / 纸沐工具箱
+# <img src="assets/logo.svg" width="36" alt=""> 纸沐工具箱 · Filenubo
 
-**Private, in-browser file tools. Your files never leave your device.**
+[打开中文版](https://filenubo.pages.dev/zh/) · [English](README.en.md) · [版本日志](CHANGELOG.md)
 
-[Live site](https://filenubo.pages.dev) · [中文](#中文) · [English](#english)
+在浏览器中转换文档、整理 PDF 和处理图片。无需注册，免费使用，输出不加水印。文件内容留在本机。网站使用 Cloudflare Web Analytics 统计访问与性能，详见[隐私政策](https://filenubo.pages.dev/zh/privacy/)。
 
-![Filenubo home](assets/home-zh-desktop.png)
+![首页和文档转换入口](assets/home-zh-desktop.png)
 
----
+## 从任务开始
 
-## 中文
-
-### 它是什么
-
-Filenubo 是一组完全在浏览器本地运行的文件工具：PDF 压缩、证件照换底色、Markdown 文档工作室。所有处理都在你的设备上完成，文件不上传服务器。
-
-### 核心功能
-
-- **PDF 压缩**：在浏览器内重采样与重编码，压缩前后可直接对比体积与清晰度。
-- **证件照换底色**：本地抠图换背景，支持常见证件照底色，可离线使用。
-- **Markdown 文档工作室**：Markdown 编辑、预览、导出 Word / PDF，支持公式与表格。
-- **PWA**：可安装到桌面，断网后仍可打开已缓存工具。
-- **中英双语**：完整 `/zh/` 与 `/en/` 两套页面。
-
-### 隐私设计
-
-- 文件处理不经过任何后端接口。
-- 页面配置了严格 CSP，仅允许必要的同源与 Cloudflare 分析资源。
-- 不要求注册，不收集文件内容。
-
-### 技术架构
-
-```text
-Astro 静态站点（88 个 HTML 页面，双语）
-        │
-        ├── React 交互组件（PDF / 图像 / 文档工作室）
-        ├── Web Worker（重计算不阻塞主线程）
-        ├── 浏览器本地 API（Canvas / File / Blob / IndexedDB）
-        └── PWA Service Worker（离线缓存）
-        ▼
-Cloudflare Pages 静态托管
-```
-
-### 真实验收数据
-
-| 项目 | 结果 |
+| 要做的事 | 操作与限制 |
 | --- | --- |
-| 单元测试 | 32 / 32 通过 |
-| 浏览器端到端测试 | 43 / 43 通过 |
-| PWA 测试 | 1 / 1 通过 |
-| 公开路由检查 | 54 条路由通过 |
-| Sitemap | 85 条 URL 通过 |
-| 结构化数据 | 54 / 54 页通过 |
-| Lighthouse 中文首页（移动） | 96 / 100 / 100 / 100 |
-| Lighthouse 英文首页（移动） | 95 / 100 / 100 / 100 |
-| Lighthouse PDF 压缩（移动） | 100 / 100 / 100 / 100 |
+| [迁移文件](https://filenubo.pages.dev/zh/#file-move) | 在桌面 Chrome 或 Edge 展开“文件搬移”，选择一个文件，授权其直接所在目录，再选目标文件夹。支持同盘和跨盘。 |
+| [PDF 转 Word](https://filenubo.pages.dev/zh/markdown-studio/?mode=pdf-to-docx) | 选择有文字层的 PDF，检查预览，点击“生成并下载”。无 OCR，不能复原图片、复杂表格和多栏布局。 |
+| [Word 转 PDF](https://filenubo.pages.dev/zh/markdown-studio/?mode=docx-to-pdf) | 选择 DOCX，调整页边距，导出 A4 图片型 PDF。文字无法选中，请保留原稿。 |
+| [文档工坊](https://filenubo.pages.dev/zh/markdown-studio/) | 编辑 Markdown，预览公式、流程图和思维导图。导出 Word、HTML、JSON 或 Excel 表格。草稿仅保存在当前浏览器，请定期备份。 |
+| [压缩 PDF](https://filenubo.pages.dev/zh/tools/compress-pdf/) | 先尝试结构优化。图像型压缩可能失去文字层。检查体积与清晰度后再使用。 |
+| [处理报名照片](https://filenubo.pages.dev/zh/tools/id-photo-bg/) | 使用颜色匹配换底，修正边缘，再调整尺寸、目标体积或 A4 拼版。复杂背景可能处理不完整。 |
 
-Lighthouse 为本地 Chrome 移动仿真，不是真实设备或公网测量。
+**迁移前请备份重要文件。** 确认后，工具在目标文件夹内创建独立子目录，分块写入并逐字节验证，再永久移除原件，可能绕过回收站。仅迁移文件内容，无法保证保留权限和附加元数据。过程中请勿修改文件、拔出设备或关闭页面。出错后检查两处目录。不要迁移程序、系统文件或正在同步的文件。
 
-### 说明
+![文件搬移操作区](assets/file-move.png)
+![PDF 转 Word 的预览和下载](assets/pdf-word.png)
 
-本站为独立个人项目。工具结果取决于源文件与浏览器实现，重要文件请保留原始副本。
+## 技术与验证
 
----
+Astro 静态页面部署在 Cloudflare Pages。React 与 TypeScript 提供交互，Web Worker 执行部分耗时任务。PDF.js 读取 PDF，pdf-lib 生成文件。文档工坊使用 CodeMirror、KaTeX、Mermaid 和 Markmap。文件搬移使用浏览器授权的 File System Access API。
 
-## English
+首页提供 20 项常用工具、18 个转换入口和文件搬移。可通过[操作指南](https://filenubo.pages.dev/zh/guides/)了解更多。此处展示产品与使用方法，应用源码保持私有。
 
-### What it is
-
-Filenubo is a set of file tools that run entirely in your browser: PDF compression, ID-photo background replacement, and a Markdown document studio. Nothing is uploaded to a server.
-
-### Features
-
-- **PDF compression** — resample and re-encode locally, with a before/after size and quality comparison.
-- **ID photo background** — replace the background on-device; works offline.
-- **Markdown studio** — edit, preview, and export to Word or PDF, including formulas and tables.
-- **PWA** — installable and usable offline for cached tools.
-- **Bilingual** — complete Chinese and English page sets.
-
-### Privacy
-
-- No backend receives your files.
-- Strict CSP limits scripts to same-origin and the Cloudflare analytics beacon.
-- No account required; file contents are not collected.
-
-### Architecture
-
-```text
-Astro static site (88 HTML pages, bilingual)
-        │
-        ├── React components (PDF / image / document studio)
-        ├── Web Workers (heavy work off the main thread)
-        ├── Browser APIs (Canvas / File / Blob / IndexedDB)
-        └── PWA service worker (offline cache)
-        ▼
-Cloudflare Pages static hosting
-```
-
-### Acceptance
-
-| Item | Result |
-| --- | --- |
-| Unit tests | 32 / 32 passing |
-| Browser end-to-end tests | 43 / 43 passing |
-| PWA test | 1 / 1 passing |
-| Public routes | 54 routes verified |
-| Sitemap | 85 URLs verified |
-| Structured data | 54 / 54 pages |
-| Lighthouse zh home (mobile) | 96 / 100 / 100 / 100 |
-| Lighthouse en home (mobile) | 95 / 100 / 100 / 100 |
-| Lighthouse PDF compression (mobile) | 100 / 100 / 100 / 100 |
-
-Lighthouse runs used local Chrome mobile emulation, not a real device or public-network measurement.
-
-### Links
-
-- Live: https://filenubo.pages.dev
-- Chinese: https://filenubo.pages.dev/zh/
-- Markdown studio: https://filenubo.pages.dev/zh/markdown-studio/
-- PDF compression: https://filenubo.pages.dev/zh/tools/compress-pdf/
-
----
-
-Independent personal project. Results depend on the source file and browser implementation; keep the original copy of important files.
+[本版测试与已知限制](CHANGELOG.md) · [English](README.en.md)
