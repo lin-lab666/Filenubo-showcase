@@ -13,6 +13,7 @@
 | [迁移文件](https://filenubo.pages.dev/zh/#file-move) | 在桌面 Chrome 或 Edge 展开“文件搬移”，选择一个文件，授权其直接所在目录，再选目标文件夹。支持同盘和跨盘。 |
 | [PDF 转 Word](https://filenubo.pages.dev/zh/markdown-studio/?mode=pdf-to-docx) | 选择有文字层的 PDF，检查预览，点击“生成并下载”。无 OCR，不能复原图片、复杂表格和多栏布局。 |
 | [Word 转 PDF](https://filenubo.pages.dev/zh/markdown-studio/?mode=docx-to-pdf) | 选择 DOCX，调整页边距，导出 A4 图片型 PDF。文字无法选中，请保留原稿。 |
+| [粘贴文字转 Word / PDF](https://filenubo.pages.dev/zh/markdown-studio/?mode=md-to-docx) | 直接粘贴普通文字或 Markdown，也可以选择 `.docx` 作为来源，检查预览后导出 Word 或 PDF。普通换行会保留；复杂 Word 表格和版式请上传 `.docx`。 |
 | [文档工坊](https://filenubo.pages.dev/zh/markdown-studio/) | 编辑 Markdown，预览公式、流程图和思维导图。导出 Word、HTML、JSON 或 Excel 表格。草稿仅保存在当前浏览器，请定期备份。 |
 | [压缩 PDF](https://filenubo.pages.dev/zh/tools/compress-pdf/) | 先尝试结构优化。图像型压缩可能失去文字层。检查体积与清晰度后再使用。 |
 | [处理报名照片](https://filenubo.pages.dev/zh/tools/id-photo-bg/) | 使用颜色匹配换底，修正边缘，再调整尺寸、目标体积或 A4 拼版。复杂背景可能处理不完整。 |
@@ -21,6 +22,7 @@
 
 ![文件搬移操作区](assets/file-move.png)
 ![PDF 转 Word 的预览和下载](assets/pdf-word.png)
+![粘贴文字转 Word](assets/paste-word.png)
 
 ## 技术与验证
 

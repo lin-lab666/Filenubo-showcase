@@ -1,5 +1,28 @@
 # 更新日志 / Changelog
 
+## v2.4.0 · 2026-12-26
+
+[纸沐工具箱](https://filenubo.pages.dev/zh/) · [Open Filenubo](https://filenubo.pages.dev/en/)
+
+- Markdown 转 Word 与 Markdown 转 PDF 现在同时接受 `.md`、`.txt` 和 `.docx`。Word 文件在浏览器本地解析，表格、标题和段落进入预览后再按要求导出。
+- Word/PDF 转换页新增“粘贴文字”入口。直接粘贴普通文字或 Markdown 即可生成预览并导出 `.docx` 或 PDF；普通换行会保留，需要保留 Word 复杂表格和版式时请选择 `.docx`。
+- 文案与限制已同步中英文界面；文件全程在浏览器本地处理，不上传。
+- Markdown to Word and Markdown to PDF accept `.md`, `.txt` and `.docx` files. Word content is parsed locally and previewed before export.
+- Word and PDF conversion pages add **Paste text** for plain text or Markdown with preserved plain-text line breaks. Choose `.docx` when complex Word tables or layout must be retained.
+- Both Chinese and English interfaces state the limits and keep all file processing local.
+
+### 验证范围 / Verification
+
+| 检查 / Check | 结果 / Result |
+| --- | --- |
+| TypeScript · Release build | PASS |
+| Vitest | 32/32 |
+| Chromium · Main site | 45/45 |
+| Chromium · Docs | 11/11 |
+| Public HTTP checks | 54/54 |
+| Sitemap URLs | 85/85 |
+| Public Chrome conversion smoke | PASS |
+
 ## v2.3.0 · 2026-12-15
 
 [纸沐工具箱](https://filenubo.pages.dev/zh/) · [Open Filenubo](https://filenubo.pages.dev/en/)

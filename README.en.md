@@ -11,6 +11,7 @@ Convert documents, prepare PDFs and resize photos in your browser. Free, with no
 - [Move files](https://filenubo.pages.dev/en/#file-move) in desktop Chrome or Edge. Expand **Move files**, choose one file, authorize its containing folder and select a destination on the same drive or another drive.
 - [Convert PDF to Word](https://filenubo.pages.dev/en/markdown-studio/?mode=pdf-to-docx). Check the extracted text, then choose **Generate and download**. Scans need a text layer. Images, columns and complex tables are not reconstructed.
 - [Convert Word to PDF](https://filenubo.pages.dev/en/markdown-studio/?mode=docx-to-pdf). Set margins and export A4 image pages. Keep the editable original because the PDF text is not selectable.
+- [Paste text into Word or PDF](https://filenubo.pages.dev/en/markdown-studio/?mode=md-to-docx). Paste plain text or Markdown, or choose a `.docx` source, inspect the preview and export Word or PDF. Plain-text line breaks are kept. Use `.docx` when complex Word tables or layout must be preserved.
 - [Write in Docs](https://filenubo.pages.dev/en/markdown-studio/). Preview Markdown, equations, diagrams and mind maps. Export DOCX, HTML, JSON or tables as XLSX. Back up drafts before clearing browser storage.
 - [Compress a PDF](https://filenubo.pages.dev/en/tools/compress-pdf/). Try structural optimization first. Raster modes can remove selectable text. Review the result before sharing.
 - [Change a photo background](https://filenubo.pages.dev/en/tools/id-photo-bg/) using color matching and manual corrections. Check fine edges before resizing or printing.
@@ -19,6 +20,7 @@ Convert documents, prepare PDFs and resize photos in your browser. Free, with no
 
 ![Markdown workspace](assets/docs-editor-zh.png)
 ![PDF compression and preview](assets/pdf-compress.png)
+![Paste text and convert](assets/paste-word.png)
 
 ## How it works
 
