@@ -1,5 +1,25 @@
 # 更新日志 / Changelog
 
+## v2.5.0 · 2026-12-28
+
+[纸沐工具箱](https://filenubo.pages.dev/zh/) · [Open Filenubo](https://filenubo.pages.dev/en/)
+
+- 文档转换聚合为统一转换台：上传或粘贴一次，再自选 Word、PDF、Markdown、HTML、纯文本、Excel 或 JSON 输出。输入支持 MD、TXT、DOCX、HTML 和 PDF。
+- 首页保留一个统一文档转换入口，旧直链继续可用；PDF 输入只提取文字层（无 OCR），PDF 输出为 A4 图片型页面。
+- Unified document converter: upload or paste once, then choose Word, PDF, Markdown, HTML, TXT, Excel or JSON output. Legacy direct links remain available. PDF input is text-layer only (no OCR); PDF output is image-based A4.
+
+### 验证范围 / Verification
+
+| 检查 / Check | 结果 / Result |
+| --- | --- |
+| TypeScript · Release build | PASS |
+| Vitest | 32/32 |
+| Chromium · Main site | 45/45 |
+| Chromium · Docs | 12/12 |
+| Public HTTP checks | 54/54 |
+| Sitemap URLs | 85/85 |
+| Public Chrome unified conversion | PASS |
+
 ## v2.4.0 · 2026-12-26
 
 [纸沐工具箱](https://filenubo.pages.dev/zh/) · [Open Filenubo](https://filenubo.pages.dev/en/)

@@ -10,6 +10,7 @@
 
 | 要做的事 | 操作与限制 |
 | --- | --- |
+| [文档转换](https://filenubo.pages.dev/zh/markdown-studio/?mode=convert) | 上传 MD、TXT、DOCX、HTML 或 PDF，或粘贴文字，再自选 Word、PDF、Markdown、HTML、TXT、Excel、JSON 输出。 |
 | [迁移文件](https://filenubo.pages.dev/zh/#file-move) | 在桌面 Chrome 或 Edge 展开“文件搬移”，选择一个文件，授权其直接所在目录，再选目标文件夹。支持同盘和跨盘。 |
 | [PDF 转 Word](https://filenubo.pages.dev/zh/markdown-studio/?mode=pdf-to-docx) | 选择有文字层的 PDF，检查预览，点击“生成并下载”。无 OCR，不能复原图片、复杂表格和多栏布局。 |
 | [Word 转 PDF](https://filenubo.pages.dev/zh/markdown-studio/?mode=docx-to-pdf) | 选择 DOCX，调整页边距，导出 A4 图片型 PDF。文字无法选中，请保留原稿。 |
@@ -28,6 +29,6 @@
 
 Astro 静态页面部署在 Cloudflare Pages。React 与 TypeScript 提供交互，Web Worker 执行部分耗时任务。PDF.js 读取 PDF，pdf-lib 生成文件。文档工坊使用 CodeMirror、KaTeX、Mermaid 和 Markmap。文件搬移使用浏览器授权的 File System Access API。
 
-首页提供 20 项常用工具、18 个转换入口和文件搬移。可通过[操作指南](https://filenubo.pages.dev/zh/guides/)了解更多。此处展示产品与使用方法，应用源码保持私有。
+首页提供 20 项常用工具、1 个统一文档转换入口和文件搬移；旧的格式直链继续可用。可通过[操作指南](https://filenubo.pages.dev/zh/guides/)了解更多。此处展示产品与使用方法，应用源码保持私有。
 
 [本版测试与已知限制](CHANGELOG.md) · [English](README.en.md)
